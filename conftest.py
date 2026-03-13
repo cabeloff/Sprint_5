@@ -1,25 +1,22 @@
 import pytest
-import random
-import string
+from selenium import webdriver
+from selenium.webdriver.support.wait import WebDriverWait
+from helpers import generate_account, generate_wrong_password
+
+@pytest.fixture
+def driver():
+    driver = webdriver.Chrome()
+    yield driver
+    driver.quit()
+
+@pytest.fixture
+def wait(driver):
+    return WebDriverWait(driver, 3)
 
 @pytest.fixture
 def account_generator():
-    user_name = 'Тест Тестеров'
-    email = f'ruslangalimyanov40{random.randint(100, 999)}@yandex.ru'
-    characters = string.ascii_letters + string.digits + '!@#$%^&*'
-    password = ''
-    for i in range(8):
-        password += random.choice(characters)
-    return {
-        'user_name': user_name,
-        'email': email,
-        'password': password
-    }
-    
+    return generate_account()
+
 @pytest.fixture
 def wrong_password_generator():
-    characters = string.ascii_letters + string.digits + '!@#$%^&*'
-    wrong_password = ''
-    for i in range(random.randint(1, 5)):
-        wrong_password += random.choice(characters)
-    return wrong_password
+    return generate_wrong_password()
