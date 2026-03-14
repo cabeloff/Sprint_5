@@ -1,9 +1,9 @@
 import random
 import string
 
-def generate_account(): #Генератор тестовых данных для аккаунта
+def account_generator(): #Генератор тестовых данных для аккаунта
     user_name = 'Тест Тестеров'
-    email = f'ruslangalimyanov40_{random.randint(100, 999)}@yandex.ru'
+    email = f'ruslangalimyanov40_{random.randint(1000, 9999)}@yandex.ru'
     characters = string.ascii_letters + string.digits + '!@#$%^&*'
     password = ''
     for i in range(8):
@@ -14,7 +14,7 @@ def generate_account(): #Генератор тестовых данных для
         'password': password
     }
 
-def generate_wrong_password(): #Генератор невалидного пароля
+def wrong_password_generator(): #Генератор невалидного пароля
     characters = string.ascii_letters + string.digits + '!@#$%^&*'
     wrong_password = ''
     for i in range(random.randint(1, 5)):
